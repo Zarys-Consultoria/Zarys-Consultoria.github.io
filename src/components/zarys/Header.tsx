@@ -34,6 +34,7 @@ export function Header() {
         }
       `}</style>
       <div
+        className="zr-header-inner"
         style={{
           maxWidth: 1200,
           margin: "0 auto",

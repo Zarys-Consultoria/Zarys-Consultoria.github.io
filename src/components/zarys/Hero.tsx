@@ -21,7 +21,7 @@ export function Hero() {
           gap: 56,
         }}
       >
-        <div style={{ flex: "999 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 28 }}>
+        <div className="reveal" style={{ flex: "999 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 28 }}>
           <span aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 4, background: "#05C3DE" }} />
           <h1
             style={{
