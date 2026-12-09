@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { Reveal } from "./Reveal";
 
 type Card = {
@@ -103,8 +100,6 @@ function CardsGrid({ cards }: { cards: Card[] }) {
 }
 
 export function Solutions() {
-  const [tab, setTab] = useState<"estruturacao" | "diferenciais">("estruturacao");
-
   return (
     <section id="solucoes" style={{ background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
       <img
@@ -130,29 +125,21 @@ export function Solutions() {
         </div>
         </Reveal>
 
-        <div role="tablist" aria-label="O que fazemos" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <button
-            type="button"
-            onClick={() => setTab("estruturacao")}
-            aria-pressed={tab === "estruturacao"}
-            className="zr-tab"
-            data-active={tab === "estruturacao"}
-          >
-            Estruturação
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("diferenciais")}
-            aria-pressed={tab === "diferenciais"}
-            className="zr-tab"
-            data-active={tab === "diferenciais"}
-          >
-            Diferenciais
-          </button>
-        </div>
+        <div className="zr-solucoes-tabs">
+          <input type="radio" name="zr-sol" id="zr-sol-est" defaultChecked />
+          <input type="radio" name="zr-sol" id="zr-sol-dif" />
 
-        <div key={tab} className="zr-tab-panel" style={{ marginTop: 28 }}>
-          <CardsGrid cards={tab === "estruturacao" ? estruturacao : diferenciais} />
+          <div className="zr-solucoes-tablist">
+            <label htmlFor="zr-sol-est" className="zr-tab">Estruturação</label>
+            <label htmlFor="zr-sol-dif" className="zr-tab">Diferenciais</label>
+          </div>
+
+          <div className="zr-solucoes-panel zr-solucoes-panel-est">
+            <CardsGrid cards={estruturacao} />
+          </div>
+          <div className="zr-solucoes-panel zr-solucoes-panel-dif">
+            <CardsGrid cards={diferenciais} />
+          </div>
         </div>
       </div>
     </section>

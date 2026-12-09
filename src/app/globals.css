@@ -116,6 +116,26 @@
   border-color: var(--color-petroleo);
 }
 
+/* Soluções — tabs em CSS puro (sem JS) */
+.zr-solucoes-tabs > input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.zr-solucoes-tablist { display: flex; flex-wrap: wrap; gap: 10px; }
+.zr-solucoes-tablist .zr-tab { user-select: none; display: inline-flex; align-items: center; justify-content: center; }
+.zr-solucoes-panel { margin-top: 28px; animation: zr-tab-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.zr-solucoes-panel-dif { display: none; }
+#zr-sol-dif:checked ~ .zr-solucoes-panel-est { display: none; }
+#zr-sol-dif:checked ~ .zr-solucoes-panel-dif { display: block; }
+#zr-sol-est:checked ~ .zr-solucoes-tablist label[for="zr-sol-est"],
+#zr-sol-dif:checked ~ .zr-solucoes-tablist label[for="zr-sol-dif"] {
+  background: var(--color-petroleo);
+  color: #ffffff;
+  border-color: var(--color-petroleo);
+}
+.zr-solucoes-tabs > input:focus-visible + .zr-solucoes-tablist label,
+.zr-solucoes-tablist label:focus-visible {
+  outline: 3px solid var(--color-ciano);
+  outline-offset: 2px;
+}
+
 /* Foco visível */
 .zr-tab:focus-visible,
 a:focus-visible,
