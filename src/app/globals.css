@@ -109,7 +109,8 @@
   color: var(--color-petroleo);
   border: 2px solid var(--color-prata);
 }
-.zr-tab[aria-selected="true"] {
+.zr-tab[aria-selected="true"],
+.zr-tab[data-active="true"] {
   background: var(--color-petroleo);
   color: #ffffff;
   border-color: var(--color-petroleo);

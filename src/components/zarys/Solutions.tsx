@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import { Reveal } from "./Reveal";
 
 type Card = {
@@ -104,17 +104,6 @@ function CardsGrid({ cards }: { cards: Card[] }) {
 
 export function Solutions() {
   const [tab, setTab] = useState<"estruturacao" | "diferenciais">("estruturacao");
-  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
-  const tabs = ["estruturacao", "diferenciais"] as const;
-
-  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      const next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-      setTab(tabs[next]);
-      tabsRef.current[next]?.focus();
-    }
-  };
 
   return (
     <section id="solucoes" style={{ background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
@@ -142,35 +131,27 @@ export function Solutions() {
         </Reveal>
 
         <div role="tablist" aria-label="O que fazemos" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {tabs.map((id, i) => (
-            <button
-              key={id}
-              ref={(el) => {
-                tabsRef.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-controls={`painel-${id}`}
-              aria-selected={tab === id}
-              tabIndex={tab === id ? 0 : -1}
-              onClick={() => setTab(id)}
-              onKeyDown={(e) => onKey(e, i)}
-              className="zr-tab"
-            >
-              {id === "estruturacao" ? "Estruturação" : "Diferenciais"}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => setTab("estruturacao")}
+            aria-pressed={tab === "estruturacao"}
+            className="zr-tab"
+            data-active={tab === "estruturacao"}
+          >
+            Estruturação
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("diferenciais")}
+            aria-pressed={tab === "diferenciais"}
+            className="zr-tab"
+            data-active={tab === "diferenciais"}
+          >
+            Diferenciais
+          </button>
         </div>
 
-        <div
-          key={tab}
-          role="tabpanel"
-          id={`painel-${tab}`}
-          aria-labelledby={`tab-${tab}`}
-          className="zr-tab-panel"
-          style={{ marginTop: 28 }}
-        >
+        <div key={tab} className="zr-tab-panel" style={{ marginTop: 28 }}>
           <CardsGrid cards={tab === "estruturacao" ? estruturacao : diferenciais} />
         </div>
       </div>
