@@ -14,24 +14,36 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      el.classList.add("in-view");
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            el.classList.add("in-view");
-            io.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+
+    const check = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < viewportH * 0.95 && rect.bottom > 0) {
+        el.classList.add("in-view");
+        return true;
+      }
+      return false;
+    };
+
+    if (check()) return;
+
+    const onScroll = () => {
+      if (check()) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        clearTimeout(safety);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    const safety = window.setTimeout(() => el.classList.add("in-view"), 2500);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      clearTimeout(safety);
+    };
   }, []);
 
   return (

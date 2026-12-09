@@ -164,12 +164,17 @@ textarea:focus-visible {
 /* Scroll reveal */
 @keyframes zr-fade-up {
   from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.reveal { opacity: 0; }
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
 .reveal.in-view {
-  animation: zr-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-  animation-delay: inherit;
+  animation-name: zr-fade-up;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: forwards;
 }
 
 /* Flutuação sutil nos cards do hero */
