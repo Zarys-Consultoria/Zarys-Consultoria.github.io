@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { EMAIL, EMAIL_URL, WHATSAPP_LABEL, WHATSAPP_URL } from "./contact-info";
 
 type Errors = Partial<Record<"nome" | "telefone" | "email" | "empresa" | "assunto", string>>;
 
@@ -123,18 +124,18 @@ export function Contact() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 18, borderTop: "1px solid #E3E6E2" }}>
             <p style={{ margin: 0, fontSize: 14, color: "#4A5560" }}>Prefere falar agora?</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <a className="zr-btn" href="https://wa.me/5585992953961" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (85) 99295-3961" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
+              <a className="zr-btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${WHATSAPP_LABEL}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#023B43" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z" />
                 </svg>
                 WhatsApp
               </a>
-              <a className="zr-btn" href="mailto:contato@zarysconsultoria.com.br" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
+              <a className="zr-btn" href={EMAIL_URL} style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#023B43" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x={3} y={5} width={18} height={14} rx={2} />
                   <path d="m3 7 9 6 9-6" />
                 </svg>
-                contato@zarysconsultoria.com.br
+                {EMAIL}
               </a>
             </div>
           </div>
@@ -145,7 +146,7 @@ export function Contact() {
 
           {status === "success" ? (
             <div role="status" style={{ minHeight: 420, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: 18 }}>
-              <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" style={{ width: 96, height: "auto" }} />
+              <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ width: 96, height: "auto" }} />
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 28, color: "#023B43" }}>Recebemos o seu contato!</h3>
               <p style={{ margin: 0, maxWidth: 360, fontSize: 16, lineHeight: 1.6, color: "#4A5560" }}>
                 Nossa equipe vai falar com você pelo canal que escolheu. Obrigado pela confiança.
@@ -246,10 +247,10 @@ export function Contact() {
               {status === "error" && (
                 <p role="alert" className="erro-campo">
                   Não foi possível enviar agora. Fale com a gente pelo{" "}
-                  <a href="https://wa.me/5585992953961" target="_blank" rel="noopener noreferrer">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                     WhatsApp
                   </a>{" "}
-                  ou por <a href="mailto:contato@zarysconsultoria.com.br">e-mail</a>.
+                  ou por <a href={EMAIL_URL}>e-mail</a>.
                 </p>
               )}
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "#4A5560" }}>

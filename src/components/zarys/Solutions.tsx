@@ -107,6 +107,8 @@ export function Solutions() {
         className="zr-deco"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         style={{ position: "absolute", right: -140, top: 96, width: 420, height: "auto", opacity: 0.9 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 48 }}>

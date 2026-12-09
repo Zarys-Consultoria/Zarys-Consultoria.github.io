@@ -100,9 +100,9 @@ export function Hero() {
 
         <div style={{ flex: "1 1 420px", minWidth: 0, position: "relative", height: 460 }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 32, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(5,195,222,0.25)" }} />
-          <img src="/assets/simbolo-contorno.svg" alt="" aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", width: "76%", maxWidth: 380, height: "auto", transform: "translate(-50%, -54%)" }} />
-          <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" style={{ position: "absolute", left: 32, top: 28, width: 96, height: "auto" }} />
-          <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" style={{ position: "absolute", left: 32, right: 32, bottom: 26, width: "calc(100% - 64px)", height: "auto" }} />
+          <img src="/assets/simbolo-contorno.svg" alt="" aria-hidden="true" decoding="async" style={{ position: "absolute", left: "50%", top: "50%", width: "76%", maxWidth: 380, height: "auto", transform: "translate(-50%, -54%)" }} />
+          <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" decoding="async" style={{ position: "absolute", left: 32, top: 28, width: 96, height: "auto" }} />
+          <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" decoding="async" style={{ position: "absolute", left: 32, right: 32, bottom: 26, width: "calc(100% - 64px)", height: "auto" }} />
 
           {[
             { right: -12, left: undefined, top: 64, label: "Gestão", desc: "Indicadores, KPIs e dashboards", float: "zr-float-a", icon: (

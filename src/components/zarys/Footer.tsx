@@ -1,3 +1,5 @@
+import { EMAIL_URL, WHATSAPP_URL } from "./contact-info";
+
 const navegacao = [
   { href: "#solucoes", label: "O que fazemos" },
   { href: "#quem-somos", label: "Quem somos" },
@@ -59,7 +61,7 @@ export function Footer() {
               <p style={{ margin: "0 0 4px", fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", color: "#FFFFFF" }}>CONTATO</p>
               <a
                 className="zr-nav"
-                href="https://wa.me/5585992953961"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: "#A8B0BA", textDecoration: "none", fontSize: 15 }}
@@ -68,7 +70,7 @@ export function Footer() {
               </a>
               <a
                 className="zr-nav"
-                href="mailto:contato@zarysconsultoria.com.br"
+                href={EMAIL_URL}
                 style={{ color: "#A8B0BA", textDecoration: "none", fontSize: 15 }}
               >
                 E-mail

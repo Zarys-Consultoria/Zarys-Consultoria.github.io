@@ -31,6 +31,8 @@ export function Team() {
         src="/assets/simbolo-ciano.svg"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         style={{ position: "absolute", left: -120, bottom: -140, width: 380, height: "auto", opacity: 0.12 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 56 }}>
@@ -66,7 +68,7 @@ export function Team() {
                 gap: 14,
               }}
             >
-              <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" style={{ width: 64, height: "auto" }} />
+              <img src="/assets/grafismo-circulos.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ width: 64, height: "auto" }} />
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, color: "#023B43" }}>{c.title}</h3>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "#4A5560" }}>{c.desc}</p>
             </div>

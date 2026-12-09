@@ -109,13 +109,6 @@
   color: var(--color-petroleo);
   border: 2px solid var(--color-prata);
 }
-.zr-tab[aria-selected="true"],
-.zr-tab[data-active="true"] {
-  background: var(--color-petroleo);
-  color: #ffffff;
-  border-color: var(--color-petroleo);
-}
-
 /* Soluções — tabs em CSS puro (sem JS) */
 .zr-solucoes-tabs > input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .zr-solucoes-tablist { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -234,17 +227,17 @@ textarea:focus-visible {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.zr-tab-panel {
-  animation: zr-tab-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
+  html { scroll-behavior: auto; }
+  .reveal,
+  .zr-header-inner,
+  .zr-solucoes-panel,
+  .zr-float-a,
+  .zr-float-b,
+  .zr-float-c {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
-  .reveal, .reveal.in-view { opacity: 1; }
 }

@@ -25,6 +25,8 @@ export function Story() {
         src="/assets/simbolo-contorno.svg"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         style={{ position: "absolute", right: -160, top: -80, width: 560, height: "auto", opacity: 0.35 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 56 }}>
@@ -50,7 +52,7 @@ export function Story() {
             </Reveal>
           ))}
         </ol>
-        <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" style={{ width: "100%", maxWidth: 720, height: "auto" }} />
+        <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ width: "100%", maxWidth: 720, height: "auto" }} />
       </div>
     </section>
   );

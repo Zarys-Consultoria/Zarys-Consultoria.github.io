@@ -6,7 +6,7 @@ export function Ambitions() {
       <Reveal>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 56 }}>
         <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", justifyContent: "center" }}>
-          <img src="/assets/simbolo-ciano.svg" alt="" aria-hidden="true" style={{ width: "100%", maxWidth: 340, height: "auto" }} />
+          <img src="/assets/simbolo-ciano.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ width: "100%", maxWidth: 340, height: "auto" }} />
         </div>
         <div style={{ flex: "999 1 520px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
           <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>

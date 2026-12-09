@@ -45,6 +45,8 @@ export function Products() {
         src="/assets/grafismo-colchete.svg"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         style={{ position: "absolute", right: -220, top: 48, width: 420, height: "auto" }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 48 }}>
