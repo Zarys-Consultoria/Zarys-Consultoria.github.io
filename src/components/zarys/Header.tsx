@@ -1,96 +1,127 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
-import logoZarys from "@/assets/brand/zarys-logo.svg";
+import { useState } from "react";
 
 const links = [
   { href: "#solucoes", label: "O que fazemos" },
-  { href: "#quem-somos", label: "Quem Somos" },
-  { href: "#historia", label: "Nossa História" },
+  { href: "#quem-somos", label: "Quem somos" },
+  { href: "#historia", label: "Nossa história" },
   { href: "#ambicoes", label: "Ambições" },
+  { href: "#produtos", label: "Produtos" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 glass-header transition-shadow ${
-        scrolled ? "shadow-sm border-b border-border" : ""
-      }`}
+      className={open ? "menu-aberto" : ""}
+      style={{
+        background: "#023B43",
+        borderBottom: "1px solid rgba(255,255,255,0.1)",
+        position: "relative",
+        zIndex: 5,
+      }}
     >
-      <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center" aria-label="Zarys — início">
-          <Image src={logoZarys} alt="Zarys" priority className="h-7 w-auto" />
+      <style>{`
+        @media (max-width: 760px) {
+          .zr-header-menu-btn { display: inline-flex !important; }
+          .zr-header-menu { display: none !important; order: 4; width: 100%; flex-direction: column; align-items: flex-start !important; gap: 4px !important; padding: 8px 0 4px; }
+          .zr-header-menu a { padding: 10px 0; font-size: 17px !important; }
+          header.menu-aberto .zr-header-menu { display: flex !important; }
+          header.menu-aberto .zr-header-cta { order: 3; margin-left: auto; }
+        }
+      `}</style>
+      <div
+        style={{
+          maxWidth: 1200,
+          margin: "0 auto",
+          padding: "16px 24px",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px 32px",
+        }}
+      >
+        <a
+          href="#topo"
+          aria-label="Zarys — início"
+          style={{ display: "flex", alignItems: "center" }}
+        >
+          <img
+            src="/assets/zarys-logo-completo.png"
+            alt="Zarys — Estruturando seu crescimento"
+            style={{ height: 40, width: "auto" }}
+          />
         </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Principal">
+        <button
+          type="button"
+          className="zr-header-menu-btn"
+          aria-expanded={open}
+          aria-controls="menu-principal"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen((v) => !v)}
+          style={{
+            display: "none",
+            background: "transparent",
+            border: "1px solid rgba(255,255,255,0.3)",
+            borderRadius: 12,
+            width: 44,
+            height: 44,
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            order: 2,
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <nav
+          id="menu-principal"
+          className="zr-header-menu"
+          aria-label="Principal"
+          style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 32px" }}
+        >
           {links.map((l) => (
             <a
               key={l.href}
+              className="zr-nav"
               href={l.href}
-              className="relative px-3 py-2 text-[0.95rem] font-medium tracking-tight text-grafite/80 hover:text-grafite transition-colors group"
+              onClick={() => setOpen(false)}
+              style={{ color: "#F4F5F2", textDecoration: "none", fontSize: 15, fontWeight: 500 }}
             >
               {l.label}
-              <span
-                className="pointer-events-none absolute left-3 right-3 -bottom-0.5 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 rounded-full"
-                style={{ background: "var(--gradient-divider)" }}
-                aria-hidden
-              />
             </a>
           ))}
         </nav>
 
         <a
+          className="zr-btn zr-header-cta"
           href="#contato"
-          className="hidden md:inline-flex items-center rounded-full bg-petroleo text-white px-5 py-2 text-sm font-semibold hover:bg-petroleo/90 transition"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            background: "#05C3DE",
+            color: "#171D24",
+            textDecoration: "none",
+            fontSize: 15,
+            fontWeight: 700,
+            padding: "12px 22px",
+            borderRadius: 999,
+          }}
         >
           Fale conosco
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171D24" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
-
-        <button
-          className="md:hidden p-2 -mr-2 text-grafite"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
-
-      {open && (
-        <div className="md:hidden border-t border-border bg-white/95">
-          <nav className="px-6 py-4 flex flex-col gap-1" aria-label="Principal">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="py-2.5 text-base font-medium text-grafite"
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="#contato"
-              onClick={() => setOpen(false)}
-              className="mt-3 inline-flex justify-center rounded-full bg-petroleo text-white px-5 py-3 text-sm font-semibold"
-            >
-              Fale conosco
-            </a>
-          </nav>
-        </div>
-      )}
     </header>
   );
 }

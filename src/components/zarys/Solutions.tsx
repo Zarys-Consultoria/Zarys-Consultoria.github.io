@@ -1,110 +1,170 @@
 "use client";
 
-import { useState } from "react";
-import { BarChart3, Workflow, Cpu, Brain, Sparkles, ShieldCheck } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { Eyebrow } from "./Eyebrow";
+import { useRef, useState, type KeyboardEvent } from "react";
 
-const groups = [
+type Card = {
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+};
+
+const estruturacao: Card[] = [
   {
-    id: "estruturacao",
-    label: "Estruturação",
-    cards: [
-      {
-        icon: BarChart3,
-        title: "Gestão",
-        text: "Ajudamos sua empresa a transformar dados em decisões com indicadores e KPIs, rotinas de gestão, dashboards e acompanhamento de resultados.",
-      },
-      {
-        icon: Workflow,
-        title: "Processos",
-        text: "Organizamos a operação para reduzir gargalos, retrabalho e dependência de pessoas, com mapeamento, padronização e melhoria contínua dos fluxos.",
-      },
-      {
-        icon: Cpu,
-        title: "Tecnologia",
-        text: "Utilizamos tecnologia para tornar sua operação mais integrada, inteligente e eficiente, com sistemas, integrações, automação e soluções personalizadas.",
-      },
-    ],
+    title: "Gestão",
+    desc: "Ajudamos sua empresa a transformar dados em decisões com indicadores e KPIs, rotinas de gestão, dashboards e acompanhamento de resultados.",
+    icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   },
   {
-    id: "diferenciais",
-    label: "Diferenciais",
-    cards: [
-      {
-        icon: Brain,
-        title: "Inteligência Artificial nativa",
-        text: "IA integrada ao núcleo do produto — não como add-on — potencializando decisões, diagnósticos e produtividade.",
-      },
-      {
-        icon: Sparkles,
-        title: "Usabilidade absoluta",
-        text: "Design minimalista, rápido e intuitivo. Cada interação é pensada para reduzir atrito e elevar a experiência.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Segurança rigorosa de dados",
-        text: "Conformidade com LGPD, HIPAA e os mais altos padrões legais do mercado, com criptografia ponta a ponta.",
-      },
-    ],
+    title: "Processos",
+    desc: "Organizamos a operação para reduzir gargalos, retrabalho e dependência de pessoas, com mapeamento, padronização e melhoria contínua dos fluxos.",
+    icon: (
+      <>
+        <circle cx={5} cy={6} r={2} />
+        <circle cx={19} cy={18} r={2} />
+        <path d="M7 6h6a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8" />
+      </>
+    ),
+  },
+  {
+    title: "Tecnologia",
+    desc: "Utilizamos tecnologia para tornar sua operação mais integrada, inteligente e eficiente, com sistemas, integrações, automação e soluções personalizadas.",
+    icon: (
+      <>
+        <rect x={3} y={4} width={18} height={12} rx={2} />
+        <path d="M8 20h8M12 16v4" />
+      </>
+    ),
   },
 ];
 
+const diferenciais: Card[] = [
+  {
+    title: "Inteligência Artificial nativa",
+    desc: "IA integrada ao núcleo do produto — não como add-on — potencializando decisões, diagnósticos e produtividade.",
+    icon: (
+      <>
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />
+      </>
+    ),
+  },
+  {
+    title: "Usabilidade absoluta",
+    desc: "Design minimalista, rápido e intuitivo. Cada interação é pensada para reduzir atrito e elevar a experiência.",
+    icon: (
+      <>
+        <rect x={3} y={3} width={18} height={18} rx={4} />
+        <path d="M8 12l3 3 5-6" />
+      </>
+    ),
+  },
+  {
+    title: "Segurança rigorosa de dados",
+    desc: "Conformidade com LGPD, HIPAA e os mais altos padrões legais do mercado, com criptografia ponta a ponta.",
+    icon: (
+      <>
+        <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+        <rect x={9} y={11} width={6} height={5} rx={1} />
+        <path d="M10 11V9.5a2 2 0 0 1 4 0V11" />
+      </>
+    ),
+  },
+];
+
+function CardsGrid({ cards }: { cards: Card[] }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+      {cards.map((c) => (
+        <article
+          key={c.title}
+          className="zr-card"
+          style={{
+            background: "#F4F5F2",
+            border: "2px solid #F4F5F2",
+            borderRadius: 24,
+            padding: 32,
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+          }}
+        >
+          <span style={{ width: 52, height: 52, borderRadius: 14, background: "#023B43", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#05C3DE" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {c.icon}
+            </svg>
+          </span>
+          <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 26, color: "#023B43" }}>{c.title}</h3>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "#4A5560" }}>{c.desc}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function Solutions() {
-  const [active, setActive] = useState(0);
-  const current = groups[active];
+  const [tab, setTab] = useState<"estruturacao" | "diferenciais">("estruturacao");
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabs = ["estruturacao", "diferenciais"] as const;
+
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      setTab(tabs[next]);
+      tabsRef.current[next]?.focus();
+    }
+  };
 
   return (
-    <section id="solucoes" className="py-28 md:py-36 bg-white">
-      <div className="mx-auto max-w-7xl px-6">
-        <Reveal>
-          <div className="max-w-2xl">
-            <Eyebrow>O que fazemos</Eyebrow>
-            <h2 className="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight text-petroleo">
-              Transformamos desafios empresariais em soluções estruturadas.
-            </h2>
-            <p className="mt-6 text-lg text-muted leading-relaxed">
-              Conectamos gestão, processos e tecnologia para construir uma operação preparada
-              para crescer.
-            </p>
-          </div>
-        </Reveal>
+    <section id="solucoes" style={{ background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
+      <img
+        src="/assets/grafismo-colchete.svg"
+        className="zr-deco"
+        alt=""
+        aria-hidden="true"
+        style={{ position: "absolute", right: -140, top: 96, width: 420, height: "auto", opacity: 0.9 }}
+      />
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 48 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
+          <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>
+            <span aria-hidden="true" style={{ width: 28, height: 3, borderRadius: 3, background: "#05C3DE" }} />
+            O QUE FAZEMOS
+          </p>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(34px, 4vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.015em", color: "#023B43" }}>
+            Transformamos desafios empresariais em <span style={{ color: "#007A8C" }}>soluções estruturadas.</span>
+          </h2>
+          <p style={{ margin: 0, fontSize: 18, lineHeight: 1.65, color: "#4A5560" }}>
+            Conectamos gestão, processos e tecnologia para construir uma operação preparada para crescer.
+          </p>
+        </div>
 
-        <Reveal delay={100}>
-          <div className="mt-12 inline-flex rounded-full border border-border bg-white p-1">
-            {groups.map((g, i) => {
-              const selected = active === i;
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setActive(i)}
-                  className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
-                    selected
-                      ? "bg-petroleo text-white"
-                      : "text-petroleo hover:text-petroleo/70"
-                  }`}
-                >
-                  {g.label}
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        <div key={current.id} className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {current.cards.map((it, i) => (
-            <Reveal key={it.title} delay={i * 100}>
-              <article className="h-full rounded-2xl bg-white border border-border p-7 hover:shadow-elegant hover:-translate-y-1 transition-all duration-300">
-                <div className="h-12 w-12 rounded-xl bg-petroleo flex items-center justify-center">
-                  <it.icon className="text-ciano" size={22} aria-hidden />
-                </div>
-                <h3 className="mt-6 text-lg font-bold text-petroleo">{it.title}</h3>
-                <p className="mt-3 text-sm text-muted leading-relaxed">{it.text}</p>
-              </article>
-            </Reveal>
+        <div role="tablist" aria-label="O que fazemos" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          {tabs.map((id, i) => (
+            <button
+              key={id}
+              ref={(el) => {
+                tabsRef.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-controls={`painel-${id}`}
+              aria-selected={tab === id}
+              tabIndex={tab === id ? 0 : -1}
+              onClick={() => setTab(id)}
+              onKeyDown={(e) => onKey(e, i)}
+              className="zr-tab"
+            >
+              {id === "estruturacao" ? "Estruturação" : "Diferenciais"}
+            </button>
           ))}
+        </div>
+
+        <div role="tabpanel" id="painel-estruturacao" aria-labelledby="tab-estruturacao" hidden={tab !== "estruturacao"}>
+          <CardsGrid cards={estruturacao} />
+        </div>
+        <div role="tabpanel" id="painel-diferenciais" aria-labelledby="tab-diferenciais" hidden={tab !== "diferenciais"}>
+          <CardsGrid cards={diferenciais} />
         </div>
       </div>
     </section>
