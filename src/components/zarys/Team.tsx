@@ -50,7 +50,7 @@ export function Team() {
           </p>
         </div>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+        <div className="zr-grid-stretch" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 120}>
             <div

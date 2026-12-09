@@ -64,7 +64,7 @@ export function Products() {
           </p>
         </div>
         </Reveal>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+        <div className="zr-grid-stretch" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
           {products.map((p, i) => (
             <Reveal key={p.nome} delay={i * 120}>
             <article

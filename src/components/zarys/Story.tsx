@@ -39,7 +39,7 @@ export function Story() {
           </h2>
         </div>
         </Reveal>
-        <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+        <ol className="zr-grid-stretch" style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
           {items.map((it, i) => (
             <Reveal key={it.year} delay={i * 120}>
             <li key={it.year} style={{ border: "1px solid rgba(255,255,255,0.14)", borderRadius: 24, padding: 32, display: "flex", flexDirection: "column", gap: 14 }}>

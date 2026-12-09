@@ -170,6 +170,7 @@ export function Solutions() {
           id={`painel-${tab}`}
           aria-labelledby={`tab-${tab}`}
           className="zr-tab-panel"
+          style={{ marginTop: 28 }}
         >
           <CardsGrid cards={tab === "estruturacao" ? estruturacao : diferenciais} />
         </div>
