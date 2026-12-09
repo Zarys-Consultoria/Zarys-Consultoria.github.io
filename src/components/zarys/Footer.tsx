@@ -64,15 +64,6 @@ export function Footer() {
                 rel="noopener noreferrer"
                 style={{ color: "#A8B0BA", textDecoration: "none", fontSize: 15 }}
               >
-                Comercial · (85) 99295-3961
-              </a>
-              <a
-                className="zr-nav"
-                href="https://wa.me/5585987734863"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#A8B0BA", textDecoration: "none", fontSize: 15 }}
-              >
                 WhatsApp
               </a>
               <a

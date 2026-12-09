@@ -1,6 +1,9 @@
+import { Reveal } from "./Reveal";
+
 export function Ambitions() {
   return (
     <section id="ambicoes" style={{ background: "#FFFFFF", position: "relative", overflow: "hidden" }}>
+      <Reveal>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 56 }}>
         <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", justifyContent: "center" }}>
           <img src="/assets/simbolo-ciano.svg" alt="" aria-hidden="true" style={{ width: "100%", maxWidth: 340, height: "auto" }} />
@@ -18,6 +21,7 @@ export function Ambitions() {
           </p>
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }

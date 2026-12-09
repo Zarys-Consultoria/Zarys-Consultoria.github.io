@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 const cards = [
   {
     title: "Missão",
@@ -32,6 +34,7 @@ export function Team() {
         style={{ position: "absolute", left: -120, bottom: -140, width: 380, height: "auto", opacity: 0.12 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 56 }}>
+        <Reveal>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "32px 64px", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: 18 }}>
             <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>
@@ -46,8 +49,10 @@ export function Team() {
             Nossos profissionais acumulam experiência atendendo clientes ao redor do mundo — da Europa às Américas do Norte, Central e do Sul — e entregando soluções para grandes multinacionais em diferentes indústrias e mercados.
           </p>
         </div>
+        </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
-          {cards.map((c) => (
+          {cards.map((c, i) => (
+            <Reveal key={c.title} delay={i * 120}>
             <div
               key={c.title}
               className="zr-card"
@@ -65,6 +70,7 @@ export function Team() {
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, color: "#023B43" }}>{c.title}</h3>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "#4A5560" }}>{c.desc}</p>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { Reveal } from "./Reveal";
 
 type Card = {
   title: string;
@@ -125,6 +126,7 @@ export function Solutions() {
         style={{ position: "absolute", right: -140, top: 96, width: 420, height: "auto", opacity: 0.9 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 48 }}>
+        <Reveal>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
           <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>
             <span aria-hidden="true" style={{ width: 28, height: 3, borderRadius: 3, background: "#05C3DE" }} />
@@ -137,7 +139,9 @@ export function Solutions() {
             Conectamos gestão, processos e tecnologia para construir uma operação preparada para crescer.
           </p>
         </div>
+        </Reveal>
 
+        <Reveal delay={120}>
         <div role="tablist" aria-label="O que fazemos" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           {tabs.map((id, i) => (
             <button
@@ -160,12 +164,16 @@ export function Solutions() {
           ))}
         </div>
 
-        <div role="tabpanel" id="painel-estruturacao" aria-labelledby="tab-estruturacao" hidden={tab !== "estruturacao"}>
-          <CardsGrid cards={estruturacao} />
+        <div
+          key={tab}
+          role="tabpanel"
+          id={`painel-${tab}`}
+          aria-labelledby={`tab-${tab}`}
+          className="zr-tab-panel"
+        >
+          <CardsGrid cards={tab === "estruturacao" ? estruturacao : diferenciais} />
         </div>
-        <div role="tabpanel" id="painel-diferenciais" aria-labelledby="tab-diferenciais" hidden={tab !== "diferenciais"}>
-          <CardsGrid cards={diferenciais} />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

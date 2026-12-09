@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 const products = [
   {
     inicial: "D",
@@ -46,6 +48,7 @@ export function Products() {
         style={{ position: "absolute", right: -220, top: 48, width: 420, height: "auto" }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 48 }}>
+        <Reveal>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 64px", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: 18 }}>
             <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#05C3DE" }}>
@@ -60,8 +63,10 @@ export function Products() {
             Cada produto leva a mesma usabilidade, segurança e inteligência aplicada a um mercado específico.
           </p>
         </div>
+        </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
-          {products.map((p) => (
+          {products.map((p, i) => (
+            <Reveal key={p.nome} delay={i * 120}>
             <article
               key={p.nome}
               className="zr-card"
@@ -112,6 +117,7 @@ export function Products() {
                 </svg>
               </a>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

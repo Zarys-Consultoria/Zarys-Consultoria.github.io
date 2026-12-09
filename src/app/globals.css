@@ -161,11 +161,50 @@ textarea:focus-visible {
   }
 }
 
+/* Scroll reveal */
+@keyframes zr-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.in-view {
+  animation: zr-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: inherit;
+}
+
+/* Flutuação sutil nos cards do hero */
+@keyframes zr-float-a {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes zr-float-b {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes zr-float-c {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.zr-float-a { animation: zr-float-a 6s ease-in-out infinite; }
+.zr-float-b { animation: zr-float-b 7s ease-in-out infinite 0.6s; }
+.zr-float-c { animation: zr-float-c 5.5s ease-in-out infinite 1.2s; }
+
+/* Transição ao trocar de aba */
+@keyframes zr-tab-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.zr-tab-panel {
+  animation: zr-tab-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
+  .reveal, .reveal.in-view { opacity: 1; }
 }

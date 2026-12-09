@@ -105,18 +105,19 @@ export function Hero() {
           <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" style={{ position: "absolute", left: 32, right: 32, bottom: 26, width: "calc(100% - 64px)", height: "auto" }} />
 
           {[
-            { right: -12, left: undefined, top: 64, label: "Gestão", desc: "Indicadores, KPIs e dashboards", icon: (
+            { right: -12, left: undefined, top: 64, label: "Gestão", desc: "Indicadores, KPIs e dashboards", float: "zr-float-a", icon: (
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
             ) },
-            { right: undefined, left: -16, top: 210, label: "Processos", desc: "Mapeamento e padronização", icon: (
+            { right: undefined, left: -16, top: 210, label: "Processos", desc: "Mapeamento e padronização", float: "zr-float-b", icon: (
               <><circle cx={5} cy={6} r={2} /><circle cx={19} cy={18} r={2} /><path d="M7 6h6a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8" /></>
             ) },
-            { right: 20, left: undefined, top: 320, label: "Tecnologia", desc: "Integrações e automação", icon: (
+            { right: 20, left: undefined, top: 320, label: "Tecnologia", desc: "Integrações e automação", float: "zr-float-c", icon: (
               <><rect x={3} y={4} width={18} height={12} rx={2} /><path d="M8 20h8M12 16v4" /></>
             ) },
           ].map((c) => (
             <div
               key={c.label}
+              className={c.float}
               style={{
                 position: "absolute",
                 right: c.right,

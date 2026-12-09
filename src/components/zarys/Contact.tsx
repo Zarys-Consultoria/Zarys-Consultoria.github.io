@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Reveal } from "./Reveal";
 
 type Errors = Partial<Record<"nome" | "telefone" | "email" | "empresa" | "assunto", string>>;
 
@@ -94,6 +95,7 @@ export function Contact() {
   return (
     <section id="contato" style={{ background: "#F4F5F2", borderTop: "1px solid #E3E6E2" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 56 }}>
+        <Reveal className="contents">
         <div style={{ flex: "1 1 380px", minWidth: 0, display: "flex", flexDirection: "column", gap: 22 }}>
           <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>
             <span aria-hidden="true" style={{ width: 28, height: 3, borderRadius: 3, background: "#05C3DE" }} />
@@ -123,7 +125,7 @@ export function Contact() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 18, borderTop: "1px solid #E3E6E2" }}>
             <p style={{ margin: 0, fontSize: 14, color: "#4A5560" }}>Prefere falar agora?</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <a className="zr-btn" href="https://wa.me/5585992953961" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
+              <a className="zr-btn" href="https://wa.me/5585992953961" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (85) 99295-3961" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "2px solid #023B43", color: "#023B43", textDecoration: "none", fontWeight: 700, fontSize: 15, padding: "10px 18px", borderRadius: 999 }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#023B43" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z" />
                 </svg>
@@ -140,6 +142,8 @@ export function Contact() {
           </div>
         </div>
 
+        </Reveal>
+        <Reveal delay={200}>
         <div style={{ flex: "1 1 520px", minWidth: 0, background: "#FFFFFF", border: "1px solid #E3E6E2", borderRadius: 28, boxShadow: "0 24px 60px rgba(2,59,67,0.10)", padding: 40, boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
           <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 0, height: 6, background: "#05C3DE" }} />
 
@@ -259,6 +263,7 @@ export function Contact() {
             </form>
           )}
         </div>
+        </Reveal>
       </div>
     </section>
   );

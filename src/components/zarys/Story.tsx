@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 const items = [
   {
     year: "2026",
@@ -26,6 +28,7 @@ export function Story() {
         style={{ position: "absolute", right: -160, top: -80, width: 560, height: "auto", opacity: 0.35 }}
       />
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", position: "relative", display: "flex", flexDirection: "column", gap: 56 }}>
+        <Reveal>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 720 }}>
           <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#05C3DE" }}>
             <span aria-hidden="true" style={{ width: 28, height: 3, borderRadius: 3, background: "#05C3DE" }} />
@@ -35,13 +38,16 @@ export function Story() {
             Nossa história são <span style={{ color: "#05C3DE" }}>pessoas.</span>
           </h2>
         </div>
+        </Reveal>
         <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
-          {items.map((it) => (
+          {items.map((it, i) => (
+            <Reveal key={it.year} delay={i * 120}>
             <li key={it.year} style={{ border: "1px solid rgba(255,255,255,0.14)", borderRadius: 24, padding: 32, display: "flex", flexDirection: "column", gap: 14 }}>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 48, lineHeight: 1, color: "#05C3DE" }}>{it.year}</span>
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, color: "#FFFFFF" }}>{it.title}</h3>
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "#C3CAD2" }}>{it.desc}</p>
             </li>
+            </Reveal>
           ))}
         </ol>
         <img src="/assets/grafismo-progresso.svg" alt="" aria-hidden="true" style={{ width: "100%", maxWidth: 720, height: "auto" }} />
