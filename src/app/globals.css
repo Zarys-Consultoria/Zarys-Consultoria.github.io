@@ -4,10 +4,15 @@
 @theme {
   --color-amarelo: #f6be00;
   --color-ciano: #05c3de;
+  --color-ciano-texto: #007a8c;
   --color-petroleo: #023b43;
   --color-grafite: #171d24;
+  --color-grafite-2: #10151b;
   --color-offwhite: #f4f5f2;
   --color-prata: #a8b0ba;
+  --color-cinza-texto: #4a5560;
+  --color-borda: #e3e6e2;
+  --color-borda-input: #7a8591;
 
   --color-background: #ffffff;
   --color-foreground: var(--color-grafite);
@@ -21,20 +26,20 @@
 }
 
 :root {
-  --gradient-divider: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-ciano) 25%,
-    var(--color-amarelo) 75%,
-    transparent 100%
-  );
   --shadow-elegant: 0 12px 40px -16px color-mix(in oklab, var(--color-petroleo) 30%, transparent);
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 24px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -42,6 +47,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    margin: 0;
   }
 
   h1,
@@ -49,52 +55,196 @@
   h3 {
     font-family: var(--font-display);
   }
-}
 
-@utility gradient-divider {
-  height: 2px;
-  width: 100%;
-  background: var(--gradient-divider);
-  border-radius: 999px;
-}
-
-@utility glass-header {
-  background-color: color-mix(in oklab, white 80%, transparent);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  section[id] {
+    scroll-margin-top: 24px;
+  }
 }
 
 @utility shadow-elegant {
   box-shadow: var(--shadow-elegant);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Padrão de fundo em ciano (tile 160px) */
+.zr-pattern {
+  background-image: url("/assets/padrao-ciano.svg");
+  background-size: 160px 160px;
+}
+
+/* Estados dos cards */
+.zr-card {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.zr-card:hover {
+  border-color: var(--color-ciano) !important;
+  transform: translateY(-2px);
+}
+
+/* Botões principais */
+.zr-btn {
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.zr-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Links de navegação */
+.zr-nav {
+  transition: color 0.15s ease;
+}
+.zr-nav:hover {
+  color: var(--color-ciano) !important;
+}
+
+/* Abas */
+.zr-tab {
+  cursor: pointer;
+  font: inherit;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  background: #ffffff;
+  color: var(--color-petroleo);
+  border: 2px solid var(--color-prata);
+}
+.zr-tab[aria-selected="true"],
+.zr-tab[data-active="true"] {
+  background: var(--color-petroleo);
+  color: #ffffff;
+  border-color: var(--color-petroleo);
+}
+
+/* Soluções — tabs em CSS puro (sem JS) */
+.zr-solucoes-tabs > input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.zr-solucoes-tablist { display: flex; flex-wrap: wrap; gap: 10px; }
+.zr-solucoes-tablist .zr-tab { user-select: none; display: inline-flex; align-items: center; justify-content: center; }
+.zr-solucoes-panel { margin-top: 28px; animation: zr-tab-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.zr-solucoes-panel-dif { display: none; }
+#zr-sol-dif:checked ~ .zr-solucoes-panel-est { display: none; }
+#zr-sol-dif:checked ~ .zr-solucoes-panel-dif { display: block; }
+#zr-sol-est:checked ~ .zr-solucoes-tablist label[for="zr-sol-est"],
+#zr-sol-dif:checked ~ .zr-solucoes-tablist label[for="zr-sol-dif"] {
+  background: var(--color-petroleo);
+  color: #ffffff;
+  border-color: var(--color-petroleo);
+}
+.zr-solucoes-tabs > input:focus-visible + .zr-solucoes-tablist label,
+.zr-solucoes-tablist label:focus-visible {
+  outline: 3px solid var(--color-ciano);
+  outline-offset: 2px;
+}
+
+/* Foco visível */
+.zr-tab:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-ciano);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  background: var(--color-ciano);
+  color: var(--color-grafite);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Erros do formulário */
+.erro-campo {
+  font-size: 13px;
+  font-weight: 500;
+  color: #b42318;
+}
+
+/* Decorativos saem no mobile para não cobrir texto */
+@media (max-width: 900px) {
+  .zr-deco {
+    display: none;
   }
 }
 
+/* Scroll reveal */
+@keyframes zr-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .reveal {
-  opacity: 0;
+  animation-name: zr-fade-up;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
+@keyframes zr-fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.zr-header-inner {
+  animation: zr-fade-down 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.reveal.in-view {
-  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+/* Flutuação sutil nos cards do hero */
+@keyframes zr-float-a {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes zr-float-b {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes zr-float-c {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.zr-float-a { animation: zr-float-a 6s ease-in-out infinite; }
+.zr-float-b { animation: zr-float-b 7s ease-in-out infinite 0.6s; }
+.zr-float-c { animation: zr-float-c 5.5s ease-in-out infinite 1.2s; }
+
+/* Stretch cards dentro de grids (compensa o wrapper do Reveal) */
+.zr-grid-stretch { align-items: stretch; }
+.zr-grid-stretch > .reveal {
+  height: 100%;
+  display: flex;
+}
+.zr-grid-stretch > .reveal > * {
+  flex: 1;
+  width: 100%;
+}
+
+/* Transição ao trocar de aba */
+@keyframes zr-tab-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.zr-tab-panel {
+  animation: zr-tab-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .reveal,
-  .reveal.in-view {
-    opacity: 1;
-    animation: none;
+  * {
+    transition: none !important;
+    animation: none !important;
   }
+  .reveal, .reveal.in-view { opacity: 1; }
 }
