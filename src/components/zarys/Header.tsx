@@ -25,11 +25,12 @@ export function Header() {
     >
       <style>{`
         @media (max-width: 760px) {
-          .zr-header-menu-btn { display: inline-flex !important; }
+          .zr-header-menu-btn { display: inline-flex !important; order: 2; }
+          .zr-header-cta { display: none !important; }
           .zr-header-menu { display: none !important; order: 4; width: 100%; flex-direction: column; align-items: flex-start !important; gap: 4px !important; padding: 8px 0 4px; }
           .zr-header-menu a { padding: 10px 0; font-size: 17px !important; }
           header.menu-aberto .zr-header-menu { display: flex !important; }
-          header.menu-aberto .zr-header-cta { order: 3; margin-left: auto; }
+          header.menu-aberto .zr-header-cta { display: inline-flex !important; order: 5; width: 100%; justify-content: center; margin-top: 8px; }
         }
       `}</style>
       <div

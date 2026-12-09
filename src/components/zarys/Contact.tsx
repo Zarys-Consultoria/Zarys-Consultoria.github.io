@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Reveal } from "./Reveal";
 
 type Errors = Partial<Record<"nome" | "telefone" | "email" | "empresa" | "assunto", string>>;
 
@@ -95,7 +94,6 @@ export function Contact() {
   return (
     <section id="contato" style={{ background: "#F4F5F2", borderTop: "1px solid #E3E6E2" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "112px 24px", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 56 }}>
-        <Reveal className="contents">
         <div style={{ flex: "1 1 380px", minWidth: 0, display: "flex", flexDirection: "column", gap: 22 }}>
           <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 12, fontSize: 13, fontWeight: 700, letterSpacing: "0.2em", color: "#007A8C" }}>
             <span aria-hidden="true" style={{ width: 28, height: 3, borderRadius: 3, background: "#05C3DE" }} />
@@ -142,8 +140,6 @@ export function Contact() {
           </div>
         </div>
 
-        </Reveal>
-        <Reveal delay={200}>
         <div style={{ flex: "1 1 520px", minWidth: 0, background: "#FFFFFF", border: "1px solid #E3E6E2", borderRadius: 28, boxShadow: "0 24px 60px rgba(2,59,67,0.10)", padding: 40, boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
           <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 0, height: 6, background: "#05C3DE" }} />
 
@@ -263,7 +259,6 @@ export function Contact() {
             </form>
           )}
         </div>
-        </Reveal>
       </div>
     </section>
   );
