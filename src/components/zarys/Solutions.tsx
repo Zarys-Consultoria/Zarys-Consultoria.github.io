@@ -141,7 +141,6 @@ export function Solutions() {
         </div>
         </Reveal>
 
-        <Reveal delay={120}>
         <div role="tablist" aria-label="O que fazemos" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           {tabs.map((id, i) => (
             <button
@@ -174,7 +173,6 @@ export function Solutions() {
         >
           <CardsGrid cards={tab === "estruturacao" ? estruturacao : diferenciais} />
         </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -166,9 +166,8 @@ textarea:focus-visible {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.reveal { opacity: 1; }
-.reveal.is-armed { opacity: 0; will-change: opacity, transform; }
-.reveal.is-armed.in-view {
+.reveal { opacity: 0; will-change: opacity, transform; }
+.reveal.in-view {
   animation-name: zr-fade-up;
   animation-duration: 0.8s;
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);

@@ -15,28 +15,20 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    const viewportH = window.innerHeight || document.documentElement.clientHeight;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < viewportH && rect.bottom > 0) {
-      return;
-    }
-
-    el.classList.add("is-armed");
-
     const check = () => {
       const h = window.innerHeight || document.documentElement.clientHeight;
       const r = el.getBoundingClientRect();
-      if (r.top < h * 0.95 && r.bottom > 0) {
-        el.classList.add("in-view");
-        return true;
-      }
-      return false;
+      return r.top < h * 0.95 && r.bottom > 0;
     };
 
-    if (check()) return;
+    if (check()) {
+      el.classList.add("in-view");
+      return;
+    }
 
     const onScroll = () => {
       if (check()) {
+        el.classList.add("in-view");
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         clearTimeout(safety);

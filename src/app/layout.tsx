@@ -114,6 +114,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <noscript>
+          <style>{`.reveal { opacity: 1 !important; animation: none !important; }`}</style>
+        </noscript>
       </head>
       <body>
         <Script id="gtm" strategy="afterInteractive">
